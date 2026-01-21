@@ -56,6 +56,28 @@ export default function () {
   };
 
   /* -------------------------------
+   Retailer Details (GET)
+-------------------------------- */
+  const retailerDetailsUrl = `${BASE_URL}/api/v1/retailers/retailer_details`;
+
+  const retailerDetailsRes = http.get(retailerDetailsUrl, { headers });
+
+  check(retailerDetailsRes, {
+    "retailer details status 200": (r) => r.status === 200,
+  });
+
+  /* -------------------------------
+   Homepage API (GET)
+-------------------------------- */
+  const homepageUrl = `${BASE_URL}/api/v1/homepage?operational_area_id=27`;
+
+  const homepageRes = http.get(homepageUrl, { headers });
+
+  check(homepageRes, {
+    "homepage status 200": (r) => r.status === 200,
+  });
+
+  /* -------------------------------
     Community list APIs (GET)
   -------------------------------- */
   const communityUrls = [
@@ -101,7 +123,8 @@ export default function () {
   const postUrl = `${BASE_URL}/api/v2/communities/posts`;
 
   const postPayload = JSON.stringify({
-    description: "Load test using k6",
+    description:
+      "কে৬ টুল ব্যবহার করে অ্যাপ্লিকেশনের লোড টেস্টিং, পারফরম্যান্স মূল্যায়ন এবং স্কেলেবিলিটি যাচাই",
     community_feature_id: "1",
   });
 
